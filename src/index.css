@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Dark mode (default) ─────────────────────────────────────────── */
+  :root {
+    --lime:          202 255 71;
+    --studio-bg:     9 9 9;
+    --studio-s1:     17 17 17;
+    --studio-s2:     26 26 26;
+    --studio-bd:     30 30 30;
+    --studio-bd2:    44 44 44;
+    --studio-text:   238 236 230;
+    --studio-muted:  101 101 95;
+    --studio-muted2: 69 69 64;
+    --services-bg:   235 235 235;
+  }
+
+  /* ── Light mode ──────────────────────────────────────────────────── */
+  html.light {
+    --lime:          90 140 0;
+    --studio-bg:     245 244 240;
+    --studio-s1:     255 255 255;
+    --studio-s2:     235 234 228;
+    --studio-bd:     218 216 208;
+    --studio-bd2:    196 194 186;
+    --studio-text:   13 13 11;
+    --studio-muted:  120 118 110;
+    --studio-muted2: 90 88 82;
+    --services-bg:   213 211 203;
+  }
+
+  html, body {
+    background-color: rgb(var(--studio-bg));
+    color: rgb(var(--studio-text));
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  * { box-sizing: border-box; }
+}
+
+/* ── Film grain ─────────────────────────────────────────────────────── */
+html::before {
+  content: '';
+  position: fixed;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: grain 0.9s steps(10) infinite;
+}
+
+html.light::before { opacity: 0.02; }
+
+@keyframes grain {
+  0%  { transform: translate(0,    0);    }
+  10% { transform: translate(-5%,  -10%); }
+  20% { transform: translate(-15%, 5%);   }
+  30% { transform: translate(7%,   -25%); }
+  40% { transform: translate(-5%,  25%);  }
+  50% { transform: translate(-15%, 10%);  }
+  60% { transform: translate(15%,  0%);   }
+  70% { transform: translate(0%,   15%);  }
+  80% { transform: translate(3%,   35%);  }
+  90% { transform: translate(-10%, 10%);  }
+}
+
+/* ── Touch devices: restore default cursor ──────────────────────────── */
+@media (pointer: coarse) {
+  *, *::before, *::after { cursor: auto !important; }
+}
+
+/* ── Skeleton shimmer ───────────────────────────────────────────────── */
+@keyframes skeleton-shimmer {
+  0%   { background-position: -800px 0; }
+  100% { background-position:  800px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--studio-s2)) 0%,
+    rgb(var(--studio-bd2)) 50%,
+    rgb(var(--studio-s2)) 100%
+  );
+  background-size: 1600px 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  border-radius: 0.75rem;
+}
+
+@layer utilities {
+  .dot-grid {
+    background-image: radial-gradient(rgb(var(--lime) / 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+  }
+}
